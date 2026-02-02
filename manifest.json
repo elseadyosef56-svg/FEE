@@ -1,0 +1,22 @@
+{
+    "name": "رتّب يومي | Smart Planner",
+    "short_name": "رتّب يومي",
+    "description": "تطبيق ذكي لتنظيم المهام اليومية بالذكاء الاصطناعي",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#667eea",
+    "theme_color": "#667eea",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/2693/2693507.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/2693/2693507.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

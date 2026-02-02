@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YST Premium Planner</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#007AFF">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2693/2693507.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- INSTALL BANNER -->
+    <div id="installBanner"
+        style="display:none; background:var(--text-main); color:var(--bg-body); padding:12px 20px; position:fixed; top:20px; left:20px; right:20px; border-radius:15px; z-index:9000; box-shadow:0 10px 30px rgba(0,0,0,0.3); align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:1.5rem;">📲</span>
+            <div>
+                <div style="font-weight:bold;">تثبيت التطبيق</div>
+                <div style="font-size:0.8rem; opacity:0.8;">لتجربة كاملة وتنبيهات</div>
+            </div>
+        </div>
+        <button onclick="installApp()"
+            style="background:var(--bg-body); color:var(--text-main); border:none; padding:8px 15px; border-radius:10px; font-weight:bold; cursor:pointer;">تثبيت</button>
+    </div>
+
+    <div class="app-layout">
+
+        <div class="scroll-area">
+
+            <!-- Header -->
+            <div class="header-row">
+                <div class="date-group">
+                    <p id="headerDate">...</p>
+                    <h1>اليوم</h1>
+                </div>
+                <!-- Avatar / Theme Toggle -->
+                <div class="avatar-btn" onclick="toggleTheme()">
+                    🌗
+                </div>
+            </div>
+
+            <!-- Calendar Strip -->
+            <div class="calendar-slider" id="calStrip">
+                <!-- JS Injected -->
+            </div>
+
+            <!-- Stats Dashboard -->
+            <div class="stats-card">
+                <div class="stats-flex">
+                    <div>
+                        <div id="greetText" style="font-weight:bold; margin-bottom:5px; opacity:0.9;">أهلاً يوسف</div>
+                        <h2 id="statTotal" style="margin:0; font-size:1.5rem;">0 / 0 مهام</h2>
+                    </div>
+                    <!-- Circular Chart -->
+                    <div class="chart-circle">
+                        <div class="chart-inner" id="progText">0%</div>
+                    </div>
+                </div>
+                <!-- Background Decoration -->
+                <div
+                    style="position:absolute; bottom:-20px; right:-20px; width:100px; height:100px; background:rgba(255,255,255,0.1); border-radius:50%;">
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div class="section-header">
+                <span>مهامي</span>
+                <span style="font-size:0.9rem; color:var(--primary); cursor:pointer;" onclick="renderTasks()">تحديث
+                    ↺</span>
+                <!-- Hidden Surprise trigger -->
+            </div>
+
+            <div id="taskListArea">
+                <!-- Tasks go here -->
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DOCK / FAB (Add Button) -->
+    <div class="dock-bar">
+        <button class="dock-btn" onclick="alert('الإحصائيات الكاملة قريباً!')">📊</button>
+        <button class="dock-btn main-add" onclick="openAddTask()">＋</button>
+        <button class="dock-btn" onclick="alert('فتح التقويم الشهري..')">📅</button>
+    </div>
+
+    <!-- ADD TASK SHEET (Modal) -->
+    <div class="modal-sheet" id="addTaskSheet">
+        <div class="sheet-content">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h2 style="margin:0;">مهمة جديدة ✨</h2>
+                <button onclick="closeSheet()"
+                    style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✕</button>
+            </div>
+
+            <div class="inp-group">
+                <label class="inp-label">اسم المهمة</label>
+                <input type="text" id="inpTitle" class="modern-input" placeholder="مثال: قراءة، رياضة...">
+            </div>
+
+            <div class="time-row">
+                <div class="inp-group" style="flex:1">
+                    <label class="inp-label">الوقت</label>
+                    <input type="time" id="inpTime" class="modern-input">
+                </div>
+                <div class="inp-group" style="flex:1">
+                    <label class="inp-label">المدة (دقيقة)</label>
+                    <input type="number" id="inpDur" class="modern-input" value="30">
+                </div>
+            </div>
+
+            <button onclick="saveTask()"
+                style="width:100%; padding:18px; background:var(--text-main); color:var(--bg-body); border:none; border-radius:20px; font-weight:bold; font-size:1.1rem; margin-top:10px;">
+                إضافة للجدول
+            </button>
+        </div>
+    </div>
+
+    <!-- ZEN MODE OVERLAY (Surprise) -->
+    <div class="zen-overlay" id="zenOverlay">
+        <div style="opacity:0.6; margin-bottom:20px; letter-spacing:2px; text-transform:uppercase;">Focus Mode</div>
+        <div class="zen-task" id="zenTitle">اسم المهمة</div>
+        <div class="zen-timer" id="zenTimer">25:00</div>
+
+        <div class="zen-controls">
+            <button class="zen-btn" onclick="exitZen()">خروج</button>
+        </div>
+        <p style="margin-top:40px; opacity:0.5; font-size:0.9rem;">
+            لا تغادر هذه الشاشة حتى تنتهي.<br>أنت مسيطر!
+        </p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
